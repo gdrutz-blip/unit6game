@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'self'">
+  <title>Kaya's Water Park</title>
+  <meta name="description" content="Grade 8 Unit 6 practice games: circles, surface area and volume at Kaya's Water Park.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="home">
+  <header class="home-header">
+    <h1>Kaya's Water Park</h1>
+    <p class="lede">Unit 6: Circles, Surface Area and Volume. Help Kaya build the new water park: pick a stop to play after each lesson. Calculators are allowed: open the 🧮 Calculator or the 📐 Toolkit (formulas) in any game.</p>
+  </header>
+
+  <main>
+    <div class="cabinet">
+      <div class="marquee" aria-hidden="true">PARK MAP · PICK A STOP</div>
+      <div class="screen">
+        <ol class="tiles" aria-label="Games">
+          <li>
+            <a class="tile live" href="drip-counter/" data-game="drip-counter">
+              <span class="tile-lesson">Lesson 1</span>
+              <span class="tile-icon" aria-hidden="true">💧</span>
+              <span class="tile-name">Drip Counter</span>
+              <span class="tile-skill">Metric prefixes</span>
+              <span class="tile-status">Play</span>
+            </a>
+          </li>
+          <li>
+            <a class="tile live" href="lazy-river/" data-game="lazy-river">
+              <span class="tile-lesson">Lesson 2</span>
+              <span class="tile-icon" aria-hidden="true">🛟</span>
+              <span class="tile-name">Lazy River Loop</span>
+              <span class="tile-skill">Circumference and area of circles</span>
+              <span class="tile-status">Play</span>
+            </a>
+          </li>
+          <li>
+            <a class="tile live" href="splash-pad/" data-game="splash-pad">
+              <span class="tile-lesson">Lesson 3</span>
+              <span class="tile-icon" aria-hidden="true">⛲</span>
+              <span class="tile-name">Splash Pad</span>
+              <span class="tile-skill">Composite 2D shapes</span>
+              <span class="tile-status">Play</span>
+            </a>
+          </li>
+          <li>
+            <a class="tile live boss" href="halfway-wave/" data-game="halfway-wave">
+              <span class="tile-lesson">Mid-unit · Boss</span>
+              <span class="tile-icon" aria-hidden="true">🌊</span>
+              <span class="tile-name">Halfway Wave</span>
+              <span class="tile-skill">Lessons 1 to 3</span>
+              <span class="tile-status">Play</span>
+            </a>
+          </li>
+          <li>
+            <a class="tile live" href="tank-filler/" data-game="tank-filler">
+              <span class="tile-lesson">Lesson 4</span>
+              <span class="tile-icon" aria-hidden="true">🪣</span>
+              <span class="tile-name">Tank Filler</span>
+              <span class="tile-skill">Volume of prisms and cylinders</span>
+              <span class="tile-status">Play</span>
+            </a>
+          </li>
+          <li>
+            <a class="tile live" href="slide-wrap/" data-game="slide-wrap">
+              <span class="tile-lesson">Lesson 5</span>
+              <span class="tile-icon" aria-hidden="true">🎢</span>
+              <span class="tile-name">Slide Wrap</span>
+              <span class="tile-skill">Surface area of prisms and cylinders</span>
+              <span class="tile-status">Play</span>
+            </a>
+          </li>
+          <li>
+            <a class="tile live" href="tower-builder/" data-game="tower-builder">
+              <span class="tile-lesson">Lesson 6</span>
+              <span class="tile-icon" aria-hidden="true">🗼</span>
+              <span class="tile-name">Tower Builder</span>
+              <span class="tile-skill">Composite 3D objects</span>
+              <span class="tile-status">Play</span>
+            </a>
+          </li>
+          <li>
+            <a class="tile live boss" href="opening-day/" data-game="opening-day">
+              <span class="tile-lesson">Unit review · Boss</span>
+              <span class="tile-icon" aria-hidden="true">🎉</span>
+              <span class="tile-name">Opening Day</span>
+              <span class="tile-skill">The whole unit</span>
+              <span class="tile-status">Play</span>
+            </a>
+          </li>
+        </ol>
+      </div>
+      <div class="controls" aria-hidden="true"><span class="stick"></span><span class="btn-dot a"></span><span class="btn-dot b"></span></div>
+    </div>
+  </main>
+
+  <footer class="home-footer">
+    <p>Your stars are saved on this device only. Nothing is sent anywhere.</p>
+    <button type="button" class="link-button" id="reset-progress">Reset my stars</button>
+    <p><a href="teacher/">For teachers: how to use this site</a></p>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>

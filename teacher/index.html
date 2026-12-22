@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'self'">
+  <title>Teacher Page · Kaya's Water Park</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="game-page teacher-page">
+  <header class="topbar">
+    <a class="back" href="../">← Park map</a>
+    <h1>Teacher page</h1>
+  </header>
+
+  <main class="game teacher">
+    <section class="share-card">
+      <div class="share-text">
+        <h2>Share the site</h2>
+        <p class="site-url">gdrutz-blip.github.io/unit6game</p>
+        <p>Post the link in Google Classroom, or write it on the board. Students type the address on a Chromebook or a phone.</p>
+        <div class="actions no-print">
+          <button type="button" class="btn primary" id="print-page">Print this page</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>How to use it</h2>
+      <ul>
+        <li><strong>After each lesson:</strong> every lesson has its own game. Students play it to review, in class as an early-finisher task or at home.</li>
+        <li><strong>At home:</strong> post the link in Google Classroom with the lesson’s game named, for example “Play Tank Filler after Lesson 4.”</li>
+        <li><strong>Mid-unit review:</strong> the Halfway Wave mixes Lessons 1 to 3.</li>
+        <li><strong>Unit review:</strong> students pick the games for the lessons they found hardest, then try Opening Day. It mixes all 6 lessons and asks them to pick the tool twice.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>How each game works</h2>
+      <ul>
+        <li>Each round has 6 questions (the Halfway Wave has 7, Opening Day has 10). The numbers are new every time.</li>
+        <li>Answers with π are rounded to one decimal place. The game accepts a small rounding difference, so 3.14 or the π key both work.</li>
+        <li>After <strong>one</strong> wrong try, students get a hint that uses the lesson’s key move. Common mistakes get their own feedback, for example using the diameter as the radius, 2πr instead of πr², a whole circle instead of a half, counting an inside line in a perimeter, forgetting ÷ 2 for a triangle, painting a face that isn’t there, or m³ when the question asks for litres.</li>
+        <li>After a <strong>second</strong> wrong try, the game shows the worked solution. Students can then press <strong>Try a similar one</strong> for the same kind of question with new numbers. Practice questions don’t change their points.</li>
+        <li>Scoring: 2 points for a first-try answer, 1 for a second try. A finished round earns 1 to 3 stars, and the stop on the park map gets a star.</li>
+        <li>Big numbers can be typed with spaces (3 400 000) or without.</li>
+        <li>Diagrams (circles, composite shapes, prisms, cylinders, a shed, a water tower) are drawn on the page, with a text description for screen readers. They are not drawn to scale.</li>
+        <li>There are no timers. Nothing flashes.</li>
+        <li><strong>Calculator and Toolkit:</strong> calculators are allowed in Unit 6, so every game has a 🧮 Calculator (with π, x², √ and xʸ keys) and a 📐 Toolkit with the same formulas, prefix chart and unit facts as the test reference sheet, plus “Which tool?”. Both are closed until a student opens them. To turn the calculator off for the whole site, change <code>ENABLED</code> to <code>false</code> at the top of <code>assets/js/calculator.js</code>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>The games</h2>
+      <div class="table-wrap">
+        <table class="teacher-table">
+          <thead><tr><th scope="col">Lesson</th><th scope="col">Game</th><th scope="col">Expectation</th><th scope="col">Students practise</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><a href="../drip-counter/">Drip Counter</a></td><td>E2.1</td><td>Mega and giga to the unit, micro and nano conversions, powers of 10 between prefixes, scientific notation, comparing a filter hole to a grain of grit, and how many germs fit across a hole.</td></tr>
+            <tr><td>2</td><td><a href="../lazy-river/">Lazy River Loop</a></td><td>E2.3</td><td>Circumference from the diameter or radius, area from the radius or diameter, the radius or area from the circumference, and full turns of a wheel.</td></tr>
+            <tr><td>3</td><td><a href="../splash-pad/">Splash Pad</a></td><td>E2.3</td><td>Area and perimeter of a rectangle with a half circle, a race field with a pond taken out, a square with a round hole, a quarter-circle garden, and a ring-shaped deck.</td></tr>
+            <tr><td>Mid-unit</td><td><a href="../halfway-wave/">Halfway Wave (boss)</a></td><td>E2.1, E2.3</td><td>A mix of Lessons 1 to 3, plus a “Which tool?” question.</td></tr>
+            <tr><td>4</td><td><a href="../tank-filler/">Tank Filler</a></td><td>E2.3</td><td>Volume of boxes, cylinders and triangular prisms, litres from m³ and cm³, a tank’s height from its litres, and how long a pump takes to fill a pool.</td></tr>
+            <tr><td>5</td><td><a href="../slide-wrap/">Slide Wrap</a></td><td>E2.3</td><td>Surface area of closed and open boxes, closed and open cylinders, a triangular prism ramp, and how many cans of paint to buy.</td></tr>
+            <tr><td>6</td><td><a href="../tower-builder/">Tower Builder</a></td><td>E2.3</td><td>Volume and surface area of a cylinder on a box, a box with a hole, a shed with a prism roof, and two stacked cylinders.</td></tr>
+            <tr><td>Review</td><td><a href="../opening-day/">Opening Day (boss)</a></td><td>All</td><td>Problems from all 6 lessons in the order of the test, with two “Which tool?” questions.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Matches the Unit 6 materials</h2>
+      <ul>
+        <li>The story is the unit’s: Kaya builds a new water park, with a lazy river, a splash pad, tanks, slides and a water tower.</li>
+        <li>Opening Day’s questions follow the unit test: prefixes, a wheel, a race field with a pond, a quarter-circle fence, a tank’s height, filling a pool, planters and a shed.</li>
+        <li>Metric only, spaces for thousands, and fractions written as 1/2.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Privacy</h2>
+      <ul>
+        <li>No logins, no accounts and no names. Nothing students type is sent anywhere. The site is set up to block it from contacting any server.</li>
+        <li>Stars are saved only in the browser on that device. On a shared Chromebook, use <strong>Reset my stars</strong> at the bottom of the home screen.</li>
+        <li>Because stars stay on the device, the site can’t show you student results. Ask students to show you their stars, or use your exit tickets.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../assets/js/teacher.js"></script>
+</body>
+</html>
