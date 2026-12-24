@@ -6,7 +6,7 @@
  */
 (function () {
   'use strict';
-  var U = window.U6, f = U.fmt;
+  var U = window.U6, f = U.fmt, c = U.clean;
 
   // power of 10 for each prefix
   var P = { T: 12, G: 9, M: 6, k: 3, '': 0, m: -3, 'µ': -6, n: -9, p: -12 };
@@ -87,6 +87,28 @@
     });
   }
 
+  function dropsQ(name) {
+    var d, n, a, V;
+    for (var t = 0; t < 200; t++) {
+      d = U.pick([20, 25, 40, 50]); n = U.pick([10, 11]); a = U.randInt(11, 99) / 10;
+      V = c(a * Math.pow(10, n) * d / 1e12);
+      if (Math.abs(V * 100 - Math.round(V * 100)) < 1e-9 && V >= 0.5 && V <= 60) break;
+    }
+    var perL = 1000000 / d;
+    return new U.Q({
+      prompt: 'A drop of water is about ' + d + ' µL. The wave pool holds ' + f(V) + ' ML. ' + name + ' wants to know: about how many drops fill the wave pool? Write it in scientific notation.',
+      fields: [{ label: 'Number (1 to 10)', kind: 'num', answer: a,
+        mistakes: [{ test: function (v) { return v >= 10 || v < 1; }, msg: 'The first part has to be at least 1 and less than 10.' }] },
+        { label: '× 10 to the power', kind: 'num', answer: n,
+          mistakes: [{ value: n - 6, msg: 'That is the number of drops in ' + f(V) + ' L, not ' + f(V) + ' ML. Mega to micro is 12 places.' },
+            { value: n - 3, msg: 'Check the steps from mega to micro: M, k, unit, m, µ. That is 4 steps of × 1000.' }] }],
+      success: f(V) + ' ML = ' + f(V) + ' × 10¹² µL, and ÷ ' + d + ' gives ' + f(a) + ' × 10' + sup(n) + ' drops.',
+      hint: '<p>Change the pool to microlitres first: 1 ML = 1 000 000 L and 1 L = 1 000 000 µL. Then divide by the size of one drop.</p>',
+      solution: U.steps(['1 L = 1 000 000 µL, so 1 L is ' + f(perL) + ' drops', f(V) + ' ML = ' + f(c(V * 1000000)) + ' L',
+        f(c(V * 1000000)) + ' × ' + f(perL) + ' = ' + f(a) + ' × 10' + sup(n), '<strong>' + f(a) + ' × 10' + sup(n) + ' drops</strong>'])
+    });
+  }
+
   function filterQ(name) {
     var hole = U.randInt(10, 90), caught = Math.random() < 0.5;
     var sand = caught ? U.randInt(hole + 10, 400) : U.randInt(2, hole - 3);
@@ -119,7 +141,7 @@
 
   function make(index, nextName) {
     var name = nextName();
-    return [bigToBaseQ, smallQ, powerQ, sciQ, filterQ, countQ][index](name);
+    return [bigToBaseQ, smallQ, powerQ, Math.random() < 0.5 ? sciQ : dropsQ, filterQ, countQ][index](name);
   }
   U.BANK.l1 = make;
   U.sup = sup;

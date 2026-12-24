@@ -59,6 +59,32 @@
   }
 
   var ROOF = [[1.5, 2, 2.5], [2, 1.5, 2.5], [1.2, 0.5, 1.3], [2.4, 1, 2.6], [1.5, 0.8, 1.7], [2, 2.1, 2.9]];
+  // Four cubes glued face to face, sitting on the ground (bottom not painted).
+  var SHAPES = [
+    { name: 'a flat 2 by 2 square', joins: 4, ground: 4 },
+    { name: 'a row of 4 lying flat', joins: 3, ground: 4 },
+    { name: 'an L shape lying flat', joins: 3, ground: 4 },
+    { name: 'a tower 4 cubes tall', joins: 3, ground: 1 },
+    { name: 'a block 2 long and 2 tall', joins: 4, ground: 2 },
+    { name: 'a row of 3 with one more cube on top of an end cube', joins: 3, ground: 3 }
+  ];
+  function cubesQ(name) {
+    var sh = U.pick(SHAPES), s = U.pick([1, 2, 3]), face = s * s;
+    var faces = 24 - 2 * sh.joins - sh.ground, ans = faces * face;
+    return new U.Q({
+      prompt: name + ' glues four cubes, each ' + s + ' m on a side, face to face to make ' + sh.name + '. It sits on the ground, so the bottom is not painted. How many m² of paint does it need?',
+      fields: [{ label: 'Paint', kind: 'num', answer: ans, suffix: 'm²',
+        mistakes: [{ value: 24 * face, msg: 'That counts every face of all four cubes. The faces glued together are hidden.' },
+          { value: (24 - sh.ground) * face, msg: 'You left out the bottom, but the glued faces are hidden too. Each join hides 2 faces.' },
+          { value: (24 - 2 * sh.joins) * face, msg: 'Good with the joins. The faces on the ground don’t get painted either.' },
+          { value: faces, msg: 'That is the number of faces. Each face is ' + s + ' m by ' + s + ' m = ' + face + ' m².' }].filter(function (m) { return m.value !== ans; }) }],
+      success: '24 faces − ' + (2 * sh.joins) + ' glued − ' + sh.ground + ' on the ground = ' + faces + ' faces × ' + face + ' m² = ' + f(ans) + ' m².',
+      hint: '<p>Four cubes have 24 faces. Each place two cubes are glued hides 2 faces. Each cube sitting on the ground hides its bottom face.</p>',
+      solution: U.steps(['Four cubes: 4 × 6 = 24 faces', sh.joins + ' joins hide ' + (2 * sh.joins) + ' faces; ' + sh.ground + ' faces sit on the ground',
+        '24 − ' + (2 * sh.joins) + ' − ' + sh.ground + ' = ' + faces + ' faces', faces + ' × ' + face + ' = <strong>' + f(ans) + ' m²</strong>'])
+    });
+  }
+
   function shedQ(name) {
     var t = U.pick(ROOF), W = c(2 * t[0]), rise = t[1], s = t[2], L = U.randInt(3, 8), H = U.pick([2, 2.2, 2.4, 2.5, 3]);
     var walls = c(2 * (L + W) * H), tris = c(W * rise), roof = c(2 * s * L), A = c(walls + tris + roof);
@@ -129,7 +155,7 @@
 
   function make(index, nextName) {
     var name = nextName();
-    return [boxCylVol, holeVol, boxCylSA, shedQ, stackVol, stackSA][index](name);
+    return [boxCylVol, holeVol, Math.random() < 0.5 ? boxCylSA : cubesQ, shedQ, stackVol, stackSA][index](name);
   }
   U.BANK.l6 = make;
 })();
